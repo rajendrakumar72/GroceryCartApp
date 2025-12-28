@@ -13,6 +13,16 @@ val Pink40 = Color(0xFF7D5260)
 val splashColor = Color(0xFF53B175)
 val googleBtnBlue = Color(0xFF5383EC)
 val fbBtnBlue = Color(0xFF4A66AC)
+val fontBlack = Color(0xFF181725)
+val fontGrey = Color(0xFF7C7C7C)
+val searchFieldGrey = Color(0xFFF2F3F2)
+val productTypeGrey = Color(0xFF3E423F)
+
+val productTyOrange = Color(0xFFF8A44C)
+val productTyGreen = Color(0xFF53B175)
+val productTyPink = Color(0xFFD3B0E0)
+val productTyYellow = Color(0xFFFDE598)
+val productTyBlue = Color(0xFFB7DFF5)
 
 
 val Error200 = Color(0xFFEBADB5)

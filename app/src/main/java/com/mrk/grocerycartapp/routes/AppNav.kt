@@ -10,6 +10,7 @@ import com.mrk.grocerycartapp.ui.screens.OnboardingScreen
 import com.mrk.grocerycartapp.ui.screens.OtpScreen
 import com.mrk.grocerycartapp.ui.screens.PhoneNumberSignIn
 import com.mrk.grocerycartapp.ui.screens.SplashScreen
+import com.mrk.grocerycartapp.ui.screens.dashboard.MainScreen
 
 
 @Composable
@@ -19,14 +20,15 @@ fun AppNav(modifier: Modifier = Modifier,isFirstLaunch: Boolean,onOnboardingComp
 
     NavHost(navController = navController, startDestination = Routes.SPLASH_SCREEN){
         composable(Routes.SPLASH_SCREEN){
-            SplashScreen(){
-                val destination = if (isFirstLaunch) Routes.ONBOARDING_SCREEN else Routes.LOGIN_SCREEN
-
-                navController.navigate(destination) {
-                    // Pop Splash off the backstack so user can't go back to it
-                    popUpTo(Routes.SPLASH_SCREEN) { inclusive = true }
-                }
-            }
+//            SplashScreen(){
+//                val destination = if (isFirstLaunch) Routes.ONBOARDING_SCREEN else Routes.LOGIN_SCREEN
+//
+//                navController.navigate(destination) {
+//                    // Pop Splash off the backstack so user can't go back to it
+//                    popUpTo(Routes.SPLASH_SCREEN) { inclusive = true }
+//                }
+//            }
+                MainScreen()
         }
 
         composable(Routes.ONBOARDING_SCREEN){
