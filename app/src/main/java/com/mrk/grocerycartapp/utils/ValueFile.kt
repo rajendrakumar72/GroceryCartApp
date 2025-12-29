@@ -1,8 +1,11 @@
 package com.mrk.grocerycartapp.utils
 
+import androidx.compose.material.icons.Icons
 import com.mrk.grocerycartapp.R
+import com.mrk.grocerycartapp.model.AccountMenuModel
 import com.mrk.grocerycartapp.model.CartItemModel
 import com.mrk.grocerycartapp.model.ExploreModel
+import com.mrk.grocerycartapp.model.FavouriteModel
 import com.mrk.grocerycartapp.model.ProductModel
 import com.mrk.grocerycartapp.model.ProductTypeModel
 import com.mrk.grocerycartapp.ui.theme.productTyBlue
@@ -51,6 +54,27 @@ val exploreProductList = listOf<ExploreModel>(
 val cartItemList = listOf<CartItemModel>(
     CartItemModel(image = R.drawable.coke, productName = "Coke", productPrice = "$12", qty = 5,"5 Pcs"),
     CartItemModel(image = R.drawable.egg_red, productName = "Egg Organic Red", productPrice = "$4.99", qty = 4,"4 Pcs"),
+    CartItemModel(image = R.drawable.egg_red, productName = "Egg Organic Red", productPrice = "$4.99", qty = 4,"4 Pcs"),
         CartItemModel(image = R.drawable.bannan, productName = "Organic Banana", productPrice = "$5.89", qty = 8,"8 Pcs"),
     CartItemModel(image = R.drawable.ginger, productName = "Ginger", productPrice = "$15", qty = 1,"250 gms"),
+)
+
+val favouriteList = listOf<FavouriteModel>(
+    FavouriteModel(image = R.drawable.coke, productName = "Coke", price = "12", productInfo = "5 Pcs"),
+    FavouriteModel(image = R.drawable.egg_red, productName = "Egg Organic Red", price = "4.99", productInfo ="4 Pcs"),
+    FavouriteModel(image = R.drawable.egg_red, productName = "Egg Organic Red", price = "4.99",  productInfo ="4 Pcs"),
+    FavouriteModel(image = R.drawable.bannan, productName = "Organic Banana", price = "5.89",  productInfo ="8 Pcs"),
+    FavouriteModel(image = R.drawable.ginger, productName = "Ginger", price = "15",  productInfo ="250 gms"),
+)
+
+val accountMenuList = listOf<AccountMenuModel>(
+    AccountMenuModel(R.drawable.orders_icon,"Orders"),
+    AccountMenuModel(R.drawable.details_icon,"My Details"),
+    AccountMenuModel(R.drawable.delivery_icon,"Delivery Address"),
+    AccountMenuModel(R.drawable.card_icon,"Payment Methods"),
+    AccountMenuModel(R.drawable.promo_icon,"Promo Code"),
+    AccountMenuModel(R.drawable.notification_icon,"Notification"),
+    AccountMenuModel(R.drawable.help_icon,"Help"),
+    AccountMenuModel(R.drawable.about_icon,"About"),
+
 )

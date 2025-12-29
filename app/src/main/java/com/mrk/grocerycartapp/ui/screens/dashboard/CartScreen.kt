@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -32,66 +35,86 @@ import com.mrk.grocerycartapp.model.CartItemModel
 import com.mrk.grocerycartapp.ui.components.CartProductCard
 import com.mrk.grocerycartapp.ui.theme.fontBlack
 import com.mrk.grocerycartapp.ui.theme.fontGrey
+import com.mrk.grocerycartapp.ui.theme.splashColor
 import com.mrk.grocerycartapp.utils.cartItemList
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CartScreen(modifier: Modifier = Modifier) {
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.White),
-        contentPadding = PaddingValues(bottom = 16.dp)
-    ) {
+    Box(modifier = Modifier.fillMaxWidth()) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.White),
+            contentPadding = PaddingValues(bottom = 16.dp)
+        ) {
 
-        // 🔹 Fixed Header
-        item {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-
-                TopAppBar(
+            // 🔹 Fixed Header
+            item {
+                Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(50.dp),
-                    title = { Text("") },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color.Transparent
+                        .fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+
+                    TopAppBar(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp),
+                        title = { Text("") },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = Color.Transparent
+                        )
                     )
-                )
 
-                Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(10.dp))
 
-                Text(
-                    text = "My Cart",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = fontBlack
-                )
+                    Text(
+                        text = "My Cart",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = fontBlack
+                    )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
             }
+
+            // 🔹 Cart Items (Scrollable)
+            items(cartItemList) { cart ->
+
+                HorizontalDivider(thickness = 0.5.dp, color = fontGrey, modifier = Modifier.padding(start = 5.dp, end = 5.dp))
+                Spacer(modifier= Modifier.height(15.dp))
+                CartProductCard(
+                    cartItemModel = cart,
+                    onIncrease = {},
+                    onDecrease = {},
+                    onRemove = {}
+                )
+                Spacer(modifier= Modifier.height(15.dp))
+
+                HorizontalDivider(thickness = 0.5.dp, color = fontGrey, modifier = Modifier.padding(start = 5.dp, end = 5.dp))
+
+
+            }
+
         }
-
-        // 🔹 Cart Items (Scrollable)
-        items(cartItemList) { cart ->
-
-            HorizontalDivider(thickness = 0.5.dp, color = fontGrey, modifier = Modifier.padding(start = 5.dp, end = 5.dp))
-            Spacer(modifier= Modifier.height(15.dp))
-            CartProductCard(
-                cartItemModel = cart,
-                onIncrease = {},
-                onDecrease = {},
-                onRemove = {}
+        Button(
+            onClick = { /* Checkout */ },
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .padding(16.dp)
+                .height(56.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = splashColor)
+        ) {
+            Text(
+                text = "Proceed to Checkout",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold
             )
-            Spacer(modifier= Modifier.height(15.dp))
-
-            HorizontalDivider(thickness = 0.5.dp, color = fontGrey, modifier = Modifier.padding(start = 5.dp, end = 5.dp))
-
-
         }
     }
 }
